@@ -1,142 +1,337 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+
 .header {
+  --navy: var(--page-bg);
+  --electric-blue: var(--accent-strong);
+  --white: var(--text-primary);
+  --muted-white: var(--text-secondary);
+
   position: sticky;
   top: 0;
   z-index: 1000;
-  background: rgba(9, 15, 28, 0.88);
-  backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(141, 165, 199, 0.16);
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--navy);
+  color: var(--white);
+  font-family: "Inter", sans-serif;
+  transition: background-color 180ms ease, color 180ms ease,
+    border-color 180ms ease;
 }
 
 .header-container {
-  width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
-  padding: 18px 0;
   display: flex;
+  width: min(1180px, calc(100% - 40px));
+  min-height: 84px;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 28px;
+  margin: 0 auto;
 }
 
 .brand {
-  display: flex;
+  display: inline-flex;
+  min-width: 0;
   align-items: center;
-  gap: 14px;
+  gap: 13px;
+  color: var(--white);
   text-decoration: none;
 }
 
 .brand-image {
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  border: 1px solid var(--electric-blue);
+  border-radius: 14px;
   object-fit: cover;
-  border: 2px solid rgba(112, 199, 255, 0.6);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.22);
 }
 
 .brand-copy {
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .brand-kicker {
-  font-size: 0.72rem;
-  letter-spacing: 0.24em;
+  color: var(--electric-blue);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  line-height: 1.2;
   text-transform: uppercase;
-  color: var(--accent);
 }
 
 .profile-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--text-light);
+  overflow: hidden;
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .profile-title {
-  font-size: 0.95rem;
-  color: var(--muted-light);
+  color: var(--muted-white);
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .nav-menu ul {
   display: flex;
   align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  gap: 8px;
+}
+
+.nav-menu {
+  margin-left: auto;
 }
 
 .nav-link {
+  position: relative;
   display: inline-flex;
+  min-height: 44px;
   align-items: center;
   justify-content: center;
-  min-height: 42px;
-  padding: 0 16px;
-  border-radius: 999px;
-  color: var(--muted-light);
-  text-decoration: none;
+  padding: 0 13px;
+  border-radius: 8px;
+  color: var(--white);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.91rem;
   font-weight: 500;
-  transition: background-color 0.25s ease, color 0.25s ease,
-    transform 0.25s ease;
+  text-decoration: none;
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 13px;
+  bottom: 4px;
+  left: 13px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--electric-blue);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms ease;
 }
 
 .nav-link:hover,
-.nav-link:focus-visible {
-  color: var(--text-light);
-  background: rgba(95, 163, 255, 0.14);
-  outline: none;
-  transform: translateY(-1px);
-}
-
+.nav-link:focus-visible,
 .nav-link.active {
-  color: var(--text-light);
-  background: linear-gradient(
-    135deg,
-    rgba(70, 140, 255, 0.9),
-    rgba(39, 203, 255, 0.8)
-  );
-  box-shadow: 0 10px 24px rgba(24, 101, 242, 0.28);
+  color: var(--electric-blue);
 }
 
-@media (max-width: 860px) {
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-link:focus-visible,
+.brand:focus-visible,
+.menu-toggle:focus-visible,
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--electric-blue);
+  outline-offset: 3px;
+}
+
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+}
+
+.header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-toggle {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  color: var(--electric-blue);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease,
+    color 180ms ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.theme-icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2;
+}
+
+.theme-icon-sun,
+:root[data-theme="light"] .theme-icon-moon {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-icon-sun {
+  display: block;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle.is-open {
+  border-color: var(--electric-blue);
+  color: var(--electric-blue);
+}
+
+.menu-toggle.is-open span:first-child {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:last-child {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+:where(#hero, #about, #resume, #portfolio, #contact) {
+  scroll-margin-top: 100px;
+}
+
+@media (max-width: 820px) {
   .header-container {
-    flex-direction: column;
-    align-items: flex-start;
+    position: relative;
+    width: min(100% - 32px, 680px);
+    min-height: 72px;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    padding: 11px 0;
   }
 
   .nav-menu {
+    order: 3;
     width: 100%;
-    overflow-x: auto;
+    margin-left: 0;
   }
 
-  .nav-menu ul {
-    width: max-content;
-    min-width: 100%;
-    padding-bottom: 4px;
-  }
-}
-
-@media (max-width: 560px) {
-  .header-container {
-    width: min(100% - 24px, 1180px);
-    gap: 16px;
-  }
-
-  .profile-name {
-    font-size: 1.05rem;
-  }
-
-  .profile-title {
-    font-size: 0.88rem;
+  .header-actions {
+    order: 2;
+    gap: 8px;
+    margin-left: auto;
   }
 
   .brand-image {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: max-height 220ms ease, opacity 160ms ease, visibility 220ms;
+  }
+
+  .nav-menu.is-open {
+    max-height: 360px;
+    padding-top: 8px;
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    padding: 4px 0 2px;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .nav-link {
-    min-height: 38px;
-    padding: 0 14px;
-    font-size: 0.92rem;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 0 12px;
+  }
+
+  .nav-link::after {
+    right: auto;
+    bottom: 6px;
+    left: 12px;
+    width: 24px;
+    transform-origin: left;
+  }
+
+  :where(#hero, #about, #resume, #portfolio, #contact) {
+    scroll-margin-top: 84px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-container {
+    width: calc(100% - 24px);
+  }
+
+  .profile-name {
+    font-size: 0.96rem;
+  }
+
+  .profile-title {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link,
+  .nav-link::after,
+  .menu-toggle span,
+  .nav-menu,
+  .theme-toggle,
+  .header {
+    transition: none;
   }
 }

@@ -1,59 +1,127 @@
-import React from "react";
+import { createElement } from "react";
+import { FiBookOpen, FiCode, FiDatabase, FiDownload, FiLayers, FiServer } from "react-icons/fi";
 import "./Resume.css";
 
-const Resume = () => {
-  return (
-    <section id="resume" className="resume">
-      <div className="container">
-        <span className="section-kicker">Resume</span>
-        <h2>Growing through hands-on development, collaboration, and continuous learning.</h2>
+const experience = [
+  {
+    organization: "AI Startup",
+    role: "Current experience",
+    details: "Experience details can be added here.",
+    current: true,
+  },
+  {
+    organization: "Twin-Y PLC",
+    role: "Software Development Intern",
+    details: [
+      "Frontend development and admin dashboard development.",
+      "Backend API development using Node.js.",
+      "Developed a Telegram Business Bot using Python and FastAPI. The bot has been implemented but not deployed.",
+    ],
+  },
+  {
+    organization: "Networking Intern",
+    role: "Third-year summer internship focused on networking.",
+  },
+];
 
-        <div className="resume-summary">
-          <p>
-            I am building my experience through academic work and personal
-            projects, with a strong interest in full-stack development and
-            product-focused problem solving. My goal is to contribute to teams
-            that value quality, curiosity, and steady execution.
-          </p>
+const skillGroups = [
+  {
+    title: "Frontend",
+    Icon: FiCode,
+    skills: "JavaScript, TypeScript, React, Next.js, Tailwind CSS",
+  },
+  {
+    title: "Backend",
+    Icon: FiServer,
+    skills: "Node.js, Express.js, Python, FastAPI, PHP",
+  },
+  { title: "Database", Icon: FiDatabase, skills: "PostgreSQL, MySQL" },
+  {
+    title: "Additional",
+    Icon: FiLayers,
+    skills: "Networking, REST API development, Telegram Bot Development",
+  },
+];
+
+const Resume = () => (
+  <section id="resume" className="resume">
+    <div className="resume-container">
+      <header className="resume-intro">
+        <span className="resume-kicker">Experience &amp; skills</span>
+        <h2>My Resume</h2>
+        <p>My education, professional experience, and technical capabilities.</p>
+      </header>
+
+        <div className="resume-layout">
+        <div className="resume-sidebar">
+          <section className="resume-panel resume-education" aria-labelledby="resume-education-title">
+            <div className="resume-panel-heading">
+              <span className="resume-panel-icon" aria-hidden="true"><FiBookOpen /></span>
+              <h3 id="resume-education-title">Education</h3>
+            </div>
+            <article className="resume-education-card">
+              <h4>Bachelor of Science in Computer Science</h4>
+            </article>
+          </section>
+
+          <section className="resume-panel" aria-labelledby="resume-skills-title">
+            <div className="resume-panel-heading">
+              <span className="resume-panel-icon" aria-hidden="true"><FiCode /></span>
+              <h3 id="resume-skills-title">Technical Skills</h3>
+            </div>
+            <div className="resume-skills">
+              {skillGroups.map(({ title, Icon, skills }) => (
+                <article className="resume-skill-card" key={title}>
+                  <div className="resume-skill-title">
+                    {createElement(Icon, { "aria-hidden": true })}
+                    <h4>{title}</h4>
+                  </div>
+                  <p>{skills}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <aside className="resume-download" aria-label="CV availability">
+            <FiDownload aria-hidden="true" />
+            <div>
+              <h3>Download My CV</h3>
+              <p>A downloadable CV will be available here when the file is added.</p>
+            </div>
+          </aside>
         </div>
 
-        <div className="resume-grid">
-          <div className="resume-column">
-            <h3>Education</h3>
-
-            <div className="resume-item">
-              <h4>Bachelor of Computer Science</h4>
-              <span>2022 - Present</span>
-              <p>Hawassa University, Ethiopia</p>
-              <p>
-                Studying software development, algorithms, database systems,
-                networking, and other core computer science fundamentals.
-              </p>
-            </div>
+        <section
+          className="resume-panel resume-experience"
+          aria-labelledby="resume-experience-title"
+        >
+          <div className="resume-panel-heading">
+            <span className="resume-panel-icon" aria-hidden="true"><FiLayers /></span>
+            <h3 id="resume-experience-title">Professional Experience</h3>
           </div>
-
-          <div className="resume-column">
-            <h3>Experience</h3>
-
-            <div className="resume-item">
-              <h4>Student and Personal Development Projects</h4>
-              <span>2024 - Present</span>
-              <p>
-                Designing and building web applications with a focus on clean UI,
-                responsive layouts, and practical backend integration.
-              </p>
-              <ul>
-                <li>Built a React portfolio site to present projects and skills professionally.</li>
-                <li>Created an e-commerce style frontend with reusable components and modern layout patterns.</li>
-                <li>Practiced API integration, database workflows, and full-stack project structure.</li>
-                <li>Improved code quality by refining content, usability, and overall presentation.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+          <ol className="resume-timeline">
+            {experience.map(({ organization, role, details, current }) => (
+              <li className="resume-timeline-item" key={organization}>
+                <span className="resume-timeline-marker" aria-hidden="true" />
+                <article className={`resume-experience-card${current ? " is-current" : ""}`}>
+                  {current && <span className="resume-current-label">CURRENT</span>}
+                  <h4>{organization}</h4>
+                  <p className="resume-role">{role}</p>
+                  {Array.isArray(details) ? (
+                    <ul>
+                      {details.map((detail) => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  ) : details ? (
+                    <p className="resume-experience-detail">{details}</p>
+                  ) : null}
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Resume;

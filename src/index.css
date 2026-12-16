@@ -1,14 +1,43 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
+  color-scheme: dark;
+  --page-bg: #0b1220;
+  --surface-panel: #101b2b;
+  --surface-raised: #142238;
+  --surface-subtle: rgba(255, 255, 255, 0.045);
+  --surface-input: #0b1220;
+  --surface-chip: #142238;
+  --surface-media: #0b1220;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.76);
+  --text-tertiary: rgba(255, 255, 255, 0.62);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --accent: #38bdf8;
+  --accent-strong: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.1);
+  --accent-contrast: #0b1220;
+  --shadow-color: rgba(0, 0, 0, 0.24);
+}
+
+:root[data-theme="light"] {
   color-scheme: light;
-  --bg: #f4f7fb;
-  --surface: #ffffff;
-  --text-dark: #14213d;
-  --text-light: #f5f8ff;
-  --muted: #5f6f86;
-  --muted-light: rgba(222, 233, 250, 0.74);
-  --accent: #5bbcff;
+  --page-bg: #ffffff;
+  --surface-panel: #f4f7fa;
+  --surface-raised: #ffffff;
+  --surface-subtle: #f3f6f9;
+  --surface-input: #ffffff;
+  --surface-chip: #eaf3f8;
+  --surface-media: #edf3f7;
+  --text-primary: #0b1220;
+  --text-secondary: #35465a;
+  --text-tertiary: #506176;
+  --border-subtle: rgba(11, 18, 32, 0.12);
+  --border-strong: rgba(11, 18, 32, 0.22);
+  --accent: #38bdf8;
+  --accent-strong: #075985;
+  --accent-soft: rgba(56, 189, 248, 0.13);
+  --accent-contrast: #0b1220;
+  --shadow-color: rgba(11, 18, 32, 0.08);
 }
 
 * {
@@ -17,13 +46,40 @@
 
 html {
   scroll-behavior: smooth;
+  background: var(--page-bg);
 }
 
 body {
   margin: 0;
-  font-family: "Manrope", sans-serif;
-  background: var(--bg);
-  color: var(--text-dark);
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background: var(--page-bg);
+  color: var(--text-primary);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.header,
+.hero,
+.about,
+.resume,
+.portfolio,
+.contact-section,
+.site-footer,
+.about-area-card,
+.resume-panel,
+.resume-education-card,
+.resume-skill-card,
+.resume-experience-card,
+.project-card,
+.project-artwork,
+.contact-detail-card,
+.contact-form-wrap,
+.contact-field input,
+.contact-field textarea,
+.footer-bottom {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
 }
 
 img {
@@ -60,7 +116,7 @@ p {
 
 h2 {
   margin-bottom: 14px;
-  color: var(--text-dark);
+  color: var(--text-primary);
   font-size: clamp(2rem, 4vw, 3.3rem);
   line-height: 1.08;
   letter-spacing: -0.04em;
@@ -74,14 +130,14 @@ h2::after {
   height: 4px;
   margin: 14px auto 0;
   border-radius: 999px;
-  background: linear-gradient(90deg, #2b67cf, #4bc7ff);
+  background: var(--accent);
 }
 
 .section-kicker {
   display: block;
   margin-bottom: 14px;
   text-align: center;
-  color: #2b67cf;
+  color: var(--accent-strong);
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.18em;
@@ -95,5 +151,34 @@ h2::after {
 
   section {
     padding: 72px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body,
+  .header,
+  .hero,
+  .about,
+  .resume,
+  .portfolio,
+  .contact-section,
+  .site-footer,
+  .about-area-card,
+  .resume-panel,
+  .resume-education-card,
+  .resume-skill-card,
+  .resume-experience-card,
+  .project-card,
+  .project-artwork,
+  .contact-detail-card,
+  .contact-form-wrap,
+  .contact-field input,
+  .contact-field textarea,
+  .footer-bottom {
+    transition: none;
   }
 }
